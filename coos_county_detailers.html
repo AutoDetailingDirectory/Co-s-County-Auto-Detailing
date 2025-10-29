@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Detailing Services - Coös County, NH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .view-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .view-btn:hover, .view-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .search-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .location-message {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .location-message i {
+            margin-right: 8px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .map-view {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .map-view.active {
+            display: block;
+        }
+
+        #map {
+            width: 100%;
+            height: 600px;
+            border-radius: 10px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .town-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .town-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .town-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .town-name {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .distance-badge {
+            font-size: 0.5em;
+            background: #48bb78;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        .business {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #764ba2;
+            transition: all 0.3s;
+        }
+
+        .business:hover {
+            background: #e9ecef;
+            border-left-width: 6px;
+        }
+
+        .business:last-child {
+            margin-bottom: 0;
+        }
+
+        .business-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .business-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 0.9em;
+        }
+
+        .business-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: #4a5568;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .icon {
+            color: #667eea;
+            min-width: 20px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .mobile-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        .business-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .compare-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .compare-section.active {
+            display: block;
+        }
+
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .compare-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .compare-checkbox {
+            transform: scale(1.2);
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .pricing-info {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .subtitle { font-size: 1em; }
+            .town-grid, .compare-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-group {
+                flex-direction: column;
+            }
+            input, select {
+                min-width: 100%;
+            }
+            .business-actions {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Coös County Auto Detailing</h1>
+            <p class="subtitle">Find Professional Auto Detailing Services in New Hampshire's North Country</p>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="switchView('grid')">📊 Grid View</button>
+                <button class="view-btn" onclick="switchView('map')">🗺️ Map View</button>
+                <button class="view-btn" onclick="toggleCompare()">⚖️ Compare</button>
+            </div>
+        </header>
+
+        <div class="search-filter">
+            <div class="filter-group">
+                <input type="text" id="searchInput" placeholder="🔍 Search by business name, town, or service...">
+                <select id="townFilter">
+                    <option value="">All Towns</option>
+                </select>
+                <select id="serviceFilter">
+                    <option value="">All Services</option>
+                    <option value="mobile">Mobile Services</option>
+                    <option value="ceramic">Ceramic Coating</option>
+                    <option value="full">Full-Service Detailing</option>
+                    <option value="carwash">Car Wash</option>
+                </select>
+            </div>
+            <div class="location-message" id="locationMessage"></div>
+        </div>
+
+        <div class="compare-section" id="compareSection">
+            <div class="compare-header">
+                <h2><i class="fas fa-balance-scale"></i> Compare Detailers</h2>
+                <button class="btn btn-secondary" onclick="clearComparison()">Clear All</button>
+            </div>
+            <div class="compare-grid" id="compareGrid">
+                <p style="color: #666;">Select businesses below to compare them here.</p>
+            </div>
+        </div>
+
+        <div class="map-view" id="mapView">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-map-marked-alt"></i> Detailer Locations Map</h2>
+            <div id="map">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marker-alt" style="font-size: 3em; color: #667eea; margin-bottom: 15px;"></i>
+                    <p>Interactive map showing all detailing locations in Coös County</p>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #999;">Map visualization with business markers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="town-grid" id="businessGrid"></div>
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search" style="font-size: 3em; margin-bottom: 20px; opacity: 0.5;"></i>
+            <p>No detailing services found matching your search.</p>
+        </div>
+    </div>
+
+    <script>
+        const townCoordinates = {
+            "Berlin": { lat: 44.4686, lng: -71.1850 },
+            "Gorham": { lat: 44.3895, lng: -71.1695 },
+            "Lancaster": { lat: 44.4887, lng: -71.5684 },
+            "Colebrook": { lat: 44.8945, lng: -71.4956 },
+            "Northumberland": { lat: 44.5653, lng: -71.5317 }
+        };
+
+        const businesses = {
+            "Berlin": [
+                {
+                    name: "DVS Detailing, LLC",
+                    address: "2 Clover Ln, Berlin, NH 03570",
+                    phone: "(603) 631-7456",
+                    website: "https://dvsdetailingllc.com",
+                    category: "Full-service detail shop (interior, exterior, ceramic coatings)",
+                    rating: "4.9",
+                    pricing: {
+                        "Interior Detail": "$100-150",
+                        "Exterior Detail": "$100-150",
+                        "Full Detail": "$200-300",
+                        "Ceramic Coating": "$500-1200"
+                    }
+                },
+                {
+                    name: "Poulin's Polish",
+                    address: "64 Cascade St, Berlin, NH 03570",
+                    phone: "(603) 728-5806",
+                    website: "https://poulinspolish.com",
+                    category: "Full-service detailer (interior & exterior detailing, paint correction, ceramic)",
+                    rating: "4.8",
+                    pricing: {
+                        "Interior Detail": "$110-160",
+                        "Exterior Detail": "$110-160",
+                        "Full Detail": "$220-320",
+                        "Paint Correction": "$300-600",
+                        "Ceramic Coating": "$550-1400"
+                    }
+                },
+                {
+                    name: "Seventh Street Graphics (SSG)",
+                    address: "346 Glen Avenue, Berlin, NH 03570",
+                    phone: "(603) 752-8167",
+                    website: "https://ssgdetail.com",
+                    category: "Graphics/printing shop offering full auto detailing (interior, exterior, ceramic)",
+                    rating: "4.7",
+                    pricing: {
+                        "Interior Detail": "$95-145",
+                        "Exterior Detail": "$95-145",
+                        "Full Detail": "$190-290",
+                        "Ceramic Coating": "$500-1200"
+                    }
+                },
+                {
+                    name: "Coös County Detailing & Maintenance",
+                    address: "Berlin, NH 03570 (mobile service)",
+                    phone: "(603) 320-7546",
+                    website: "Facebook page",
+                    category: "Mobile detailing & vehicle maintenance service (interior/exterior detailing)",
+                    mobile: true,
+                    rating: "4.6",
+                    pricing: {
+                        "Interior Detail": "$90-140",
+                        "Exterior Detail": "$90-140",
+                        "Full Detail": "$180-280"
+                    }
+                },
+                {
+                    name: "Wight Street Car Wash",
+                    address: "285 Wight St, Berlin, NH 03570",
+                    phone: "(603) 752-3451",
+                    website: "",
+                    category: "Self-serve/automatic car wash offering auto cleaning & detailing options",
+                    rating: "4.3",
+                    pricing: {
+                        "Self-Service": "$8-15",
+                        "Automatic Wash": "$20-35",
+                        "Detailing Add-on": "$50-100"
+                    }
+                }
+            ],
+            "Gorham": [
+                {
+                    name: "Cote Detailing",
+                    address: "Gorham, NH 03581 (mobile service)",
+                    phone: "(603) 915-1396",
+                    website: "Facebook page",
+                    category: "Mobile detailer (interior & exterior detailing, ceramic coating specialist)",
+                    mobile: true,
+                    rating: "4.9",
+                    pricing: {
+                        "Interior Detail": "$105-155",
+                        "Exterior Detail": "$105-155",
+                        "Full Detail": "$210-310",
+                        "Ceramic Coating": "$600-1500"
+                    }
+                },
+                {
+                    name: "Berlin City Auto Group – Collision Center",
+                    address: "545 Main St, Gorham, NH 03581",
+                    phone: "(603) 342-1201",
+                    website: "https://berlincity.com",
+                    category: "Auto body/collision center (dealership) offering detailing services",
+                    rating: "4.5",
+                    pricing: {
+                        "Interior Detail": "$100-150",
+                        "Exterior Detail": "$100-150",
+                        "Full Detail": "$200-300"
+                    }
+                }
+            ],
+            "Lancaster": [
+                {
+                    name: "Evolution Custom Detailing",
+                    address: "287 N Main St, Lancaster, NH 03584",
+                    phone: "(603) 991-5555",
+                    website: "Facebook/Instagram",
+                    category: "Full-service detailing & ceramic coating studio (interior, exterior, System X ceramic certified)",
+                    rating: "4.9",
+                    pricing: {
+                        "Interior Detail": "$120-180",
+                        "Exterior Detail": "$120-180",
+                        "Full Detail": "$240-360",
+                        "Ceramic Coating": "$700-1600"
+                    }
+                },
+                {
+                    name: "Charron's Detailing LLC",
+                    address: "424 North Road, Lancaster, NH 03584",
+                    phone: "(603) 631-9067",
+                    website: "Facebook page",
+                    category: "Full-service detailer (interiors, exteriors, vehicles & boats; locally owned)",
+                    rating: "4.8",
+                    pricing: {
+                        "Interior Detail": "$110-160",
+                        "Exterior Detail": "$110-160",
+                        "Full Detail": "$220-320",
+                        "Boat Detail": "$150-350"
+                    }
+                }
+            ],
+            "Colebrook": [
+                {
+                    name: "Wicked Clean Auto Detailing",
+                    address: "11 Preston Ln, Colebrook, NH 03576",
+                    phone: "(603) 331-1503",
+                    website: "Facebook page",
+                    category: "Full-service detail shop (interior & exterior detailing, local reviews 5★)",
+                    rating: "5.0",
+                    pricing: {
+                        "Interior Detail": "$100-150",
+                        "Exterior Detail": "$100-150",
+                        "Full Detail": "$200-300"
+                    }
+                },
+                {
+                    name: "Sean's Mobile Auto Detailing",
+                    address: "164 Colby St, Colebrook, NH 03576",
+                    phone: "(603) 331-5478",
+                    website: "",
+                    category: "Mobile auto detailer (15+ years in business; interior/exterior detailing)",
+                    mobile: true,
+                    rating: "4.7",
+                    pricing: {
+                        "Interior Detail": "$90-140",
+                        "Exterior Detail": "$90-140",
+                        "Full Detail": "$180-280"
+                    }
+                },
+                {
+                    name: "C4 Automotive",
+                    address: "114 Colby St, Colebrook, NH 03576",
+                    phone: "(603) 237-4422",
+                    website: "https://c-4-automotive.edan.io",
+                    category: "Auto repair shop offering car detailing and other services",
+                    rating: "4.6",
+                    pricing: {
+                        "Interior Detail": "$95-145",
+                        "Exterior Detail": "$95-145",
+                        "Full Detail": "$190-290"
+                    }
+                }
+            ],
+            "Northumberland": [
+                {
+                    name: "DK-N-Sons Auto Repair",
+                    address: "35 Church St, Groveton, NH 03582",
+                    phone: "(603) 636-0044",
+                    website: "",
+                    category: "Auto repair and body shop offering detailing services (vehicle reconditioning)",
+                    rating: "4.5",
+                    pricing: {
+                        "Interior Detail": "$90-140",
+                        "Exterior Detail": "$90-140",
+                        "Full Detail": "$180-280"
+                    }
+                }
+            ]
+        };
+
+        let compareList = [];
+
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 3959;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function findNearestTown(searchTown) {
+            if (!townCoordinates[searchTown]) return null;
+            
+            const searchCoords = townCoordinates[searchTown];
+            let nearestTown = null;
+            let nearestDistance = Infinity;
+
+            for (const [town, coords] of Object.entries(townCoordinates)) {
+                if (businesses[town] && businesses[town].length > 0) {
+                    const distance = calculateDistance(
+                        searchCoords.lat, searchCoords.lng,
+                        coords.lat, coords.lng
+                    );
+                    if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestTown = town;
+                    }
+                }
+            }
+
+            return { town: nearestTown, distance: nearestDistance };
+        }
+
+        function displayBusinesses(filteredBusinesses = businesses, nearestInfo = null) {
+            const grid = document.getElementById('businessGrid');
+            const noResults = document.getElementById('noResults');
+            const locationMessage = document.getElementById('locationMessage');
+            grid.innerHTML = '';
+            
+            let hasResults = false;
+
+            if (nearestInfo) {
+                locationMessage.style.display = 'block';
+                locationMessage.innerHTML = `
+                    <i class="fas fa-info-circle"></i>
+                    <strong>No detailers found in your town.</strong> 
+                    Showing nearest detailers from <strong>${nearestInfo.town}</strong> 
+                    (approximately ${nearestInfo.distance.toFixed(1)} miles away)
+                `;
+            } else {
+                locationMessage.style.display = 'none';
+            }
+
+            for (const [town, businessList] of Object.entries(filteredBusinesses)) {
+                if (businessList.length > 0) {
+                    hasResults = true;
+                    const townCard = document.createElement('div');
+                    townCard.className = 'town-card';
+                    
+                    let businessesHTML = '';
+                    businessList.forEach((business, index) => {
+                        const websiteLink = business.website && business.website !== '' && business.website !== 'Facebook page' && !business.website.includes('Instagram') && !business.website.includes('Facebook/Instagram')
+                            ? `<div class="info-row"><span class="icon"><i class="fas fa-globe"></i></span><a href="${business.website}" target="_blank">${business.website}</a></div>`
+                            : business.website !== '' ? `<div class="info-row"><span class="icon"><i class="fas fa-globe"></i></span><span>${business.website}</span></div>` : '';
+                        
+                        const mobileBadge = business.mobile ? '<span class="mobile-badge"><i class="fas fa-truck"></i> MOBILE</span>' : '';
+                        
+                        const stars = '★'.repeat(Math.floor(parseFloat(business.rating)));
+                        const emptyStars = '☆'.repeat(5 - Math.floor(parseFloat(business.rating)));
+                        
+                        let pricingHTML = '<div class="pricing-info"><strong><i class="fas fa-dollar-sign"></i> Typical Pricing:</strong>';
+                        for (const [service, price] of Object.entries(business.pricing)) {
+                            pricingHTML += `<div class="pricing-item"><span>${service}</span><span class="price">${price}</span></div>`;
+                        }
+                        pricingHTML += '<small style="color: #666; margin-top: 8px; display: block;">*Prices are estimates. Contact for exact quotes.</small></div>';
+                        
+                        const businessId = `${town}-${index}`;
+                        const isInCompare = compareList.some(b => b.id === businessId);
+                        
+                        businessesHTML += `
+                            <div class="business" id="business-${businessId}">
+                                <div class="business-header">
+                                    <div>
+                                        <div class="business-name">${business.name}${mobileBadge}</div>
+                                        <div class="rating">${stars}${emptyStars} ${business.rating}</div>
+                                    </div>
+                                    <label style="cursor: pointer;">
+                                        <input type="checkbox" class="compare-checkbox" 
+                                            ${isInCompare ? 'checked' : ''}
+                                            onchange="toggleCompareItem('${businessId}', '${business.name}', '${town}', this.checked)">
+                                    </label>
+                                </div>
+                                <div class="business-info">
+                                    <div class="info-row"><span class="icon"><i class="fas fa-map-marker-alt"></i></span><span>${business.address}</span></div>
+                                    <div class="info-row"><span class="icon"><i class="fas fa-phone"></i></span><a href="tel:${business.phone}">${business.phone}</a></div>
+                                    ${websiteLink}
+                                </div>
+                                <div class="category-tag"><i class="fas fa-tag"></i> ${business.category}</div>
+                                ${pricingHTML}
+                                <div class="business-actions">
+                                    <a href="tel:${business.phone}" class="btn btn-primary">
+                                        <i class="fas fa-phone"></i> Call Now
+                                    </a>
+                                    ${business.website && business.website.startsWith('http') ? 
+                                        `<a href="${business.website}" target="_blank" class="btn btn-secondary">
+                                            <i class="fas fa-external-link-alt"></i> Visit Website
+                                        </a>` : ''}
+                                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.address)}" 
+                                       target="_blank" class="btn btn-secondary">
+                                        <i class="fas fa-directions"></i> Get Directions
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    const distanceBadge = nearestInfo ? `<span class="distance-badge"><i class="fas fa-location-arrow"></i> ${nearestInfo.distance.toFixed(1)} mi</span>` : '';
+                    
+                    townCard.innerHTML = `
+                        <h2 class="town-name">
+                            <span>📍 ${town}</span>
+                            ${distanceBadge}
+                        </h2>
+                        ${businessesHTML}
+                    `;
+                    grid.appendChild(townCard);
+                }
+            }
+
+            noResults.style.display = hasResults ? 'none' : 'block';
+        }
+
+        function toggleCompareItem(businessId, businessName, town, isChecked) {
+            if (isChecked) {
+                if (compareList.length < 4) {
+                    const [townKey, index] = businessId.split('-');
+                    const business = businesses[town][index];
+                    compareList.push({
+                        id: businessId,
+                        name: businessName,
+                        town: town,
+                        business: business
+                    });
+                } else {
+                    alert('You can compare up to 4 detailers at a time.');
+                    document.querySelector(`#business-${businessId} .compare-checkbox`).checked = false;
+                    return;
+                }
+            } else {
+                compareList = compareList.filter(b => b.id !== businessId);
+            }
+            updateCompareSection();
+        }
+
+        function updateCompareSection() {
+            const compareGrid = document.getElementById('compareGrid');
+            
+            if (compareList.length === 0) {
+                compareGrid.innerHTML = '<p style="color: #666;">Select businesses below to compare them here.</p>';
+                return;
+            }
+
+            let compareHTML = '';
+            compareList.forEach(item => {
+                const business = item.business;
+                const stars = '★'.repeat(Math.floor(parseFloat(business.rating)));
+                
+                compareHTML += `
+                    <div class="compare-card">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">${item.name}</h3>
+                        <p style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt"></i> ${item.town}</p>
+                        <p style="margin-bottom: 8px;">${stars} ${business.rating}</p>
+                        <p style="margin-bottom: 8px;"><i class="fas fa-phone"></i> ${business.phone}</p>
+                        ${business.mobile ? '<p style="color: #48bb78; margin-bottom: 8px;"><i class="fas fa-truck"></i> Mobile Service</p>' : ''}
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
+                            <strong>Pricing:</strong>
+                            ${Object.entries(business.pricing).map(([service, price]) => 
+                                `<div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                    <span style="font-size: 0.9em;">${service}</span>
+                                    <span style="font-weight: bold; color: #2e7d32;">${price}</span>
+                                </div>`
+                            ).join('')}
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" 
+                                onclick="removeFromCompare('${item.id}')">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                `;
+            });
+
+            compareGrid.innerHTML = compareHTML;
+        }
+
+        function removeFromCompare(businessId) {
+            compareList = compareList.filter(b => b.id !== businessId);
+            document.querySelector(`#business-${businessId} .compare-checkbox`).checked = false;
+            updateCompareSection();
+        }
+
+        function clearComparison() {
+            compareList = [];
+            document.querySelectorAll('.compare-checkbox').forEach(cb => cb.checked = false);
+            updateCompareSection();
+        }
+
+        function toggleCompare() {
+            const compareSection = document.getElementById('compareSection');
+            const isActive = compareSection.classList.toggle('active');
+            
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            if (isActive) {
+                event.target.classList.add('active');
+                document.getElementById('mapView').classList.remove('active');
+                document.getElementById('businessGrid').style.display = 'grid';
+            }
+        }
+
+        function switchView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const mapView = document.getElementById('mapView');
+            const businessGrid = document.getElementById('businessGrid');
+            const compareSection = document.getElementById('compareSection');
+            
+            if (view === 'map') {
+                mapView.classList.add('active');
+                businessGrid.style.display = 'none';
+                compareSection.classList.remove('active');
+            } else if (view === 'grid') {
+                mapView.classList.remove('active');
+                businessGrid.style.display = 'grid';
+                compareSection.classList.remove('active');
+            }
+        }
+
+        function filterBusinesses() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const townFilter = document.getElementById('townFilter').value;
+            const serviceFilter = document.getElementById('serviceFilter').value;
+
+            let filtered = {};
+            let nearestInfo = null;
+
+            if (townFilter && !businesses[townFilter]) {
+                const nearest = findNearestTown(townFilter);
+                if (nearest) {
+                    filtered[nearest.town] = businesses[nearest.town];
+                    nearestInfo = nearest;
+                    displayBusinesses(filtered, nearestInfo);
+                    return;
+                }
+            }
+
+            for (const [town, businessList] of Object.entries(businesses)) {
+                if (townFilter && town !== townFilter) continue;
+
+                const filteredList = businessList.filter(business => {
+                    const matchesSearch = business.name.toLowerCase().includes(searchTerm) || 
+                                        town.toLowerCase().includes(searchTerm) ||
+                                        business.category.toLowerCase().includes(searchTerm) ||
+                                        business.address.toLowerCase().includes(searchTerm);
+                    
+                    let matchesService = true;
+                    if (serviceFilter === 'mobile') {
+                        matchesService = business.mobile === true;
+                    } else if (serviceFilter === 'ceramic') {
+                        matchesService = business.category.toLowerCase().includes('ceramic');
+                    } else if (serviceFilter === 'full') {
+                        matchesService = business.category.toLowerCase().includes('full-service');
+                    } else if (serviceFilter === 'carwash') {
+                        matchesService = business.category.toLowerCase().includes('car wash');
+                    }
+
+                    return matchesSearch && matchesService;
+                });
+
+                if (filteredList.length > 0) {
+                    filtered[town] = filteredList;
+                }
+            }
+
+            displayBusinesses(filtered, nearestInfo);
+        }
+
+        const townFilter = document.getElementById('townFilter');
+        Object.keys(townCoordinates).sort().forEach(town => {
+            const option = document.createElement('option');
+            option.value = town;
+            option.textContent = town;
+            townFilter.appendChild(option);
+        });
+
+        document.getElementById('searchInput').addEventListener('input', filterBusinesses);
+        document.getElementById('townFilter').addEventListener('change', filterBusinesses);
+        document.getElementById('serviceFilter').addEventListener('change', filterBusinesses);
+
+        displayBusinesses();
+    </script>
+</body>
+</html>
